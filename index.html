@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NECPAL 4.0 · Servicio de Salud Ñuble</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul:       #1a4f7a;
+    --azul-med:   #2566a0;
+    --azul-claro: #e8f2fa;
+    --rojo:       #c0392b;
+    --verde:      #1a7a4f;
+    --verde-claro:#e8f7ef;
+    --naranja:    #d35400;
+    --amarillo:   #f5e642;
+    --gris-1:     #f4f6f8;
+    --gris-2:     #e2e8ee;
+    --gris-3:     #8fa3b1;
+    --gris-txt:   #2c3e50;
+    --blanco:     #ffffff;
+    --sombra:     0 2px 12px rgba(26,79,122,.10);
+    --radio:      10px;
+    --radio-sm:   6px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--gris-1);
+    color: var(--gris-txt);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ─────────────────────────────────────────────── */
+  header {
+    background: var(--azul);
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 16px rgba(0,0,0,.25);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 20px;
+  }
+  .logo-wrap {
+    flex-shrink: 0;
+    background: white;
+    border-radius: 8px;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-wrap img {
+    height: 38px;
+    display: block;
+  }
+  .logo-fallback {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  .logo-fallback .cross {
+    width: 34px; height: 34px;
+    background: var(--azul);
+    border-radius: 4px;
+    display: grid; place-items: center;
+    font-size: 20px; color: white; font-weight: 700;
+  }
+  .logo-fallback .texto { font-size: 11px; line-height: 1.3; color: var(--azul); font-weight: 600; }
+  .header-title { flex: 1; }
+  .header-title h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    color: white;
+  }
+  .header-title p {
+    font-size: 11px;
+    opacity: .75;
+    margin-top: 2px;
+    font-weight: 300;
+    letter-spacing: .03em;
+  }
+  .badge-version {
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.3);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    padding: 3px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* ── LAYOUT ─────────────────────────────────────────────── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+
+  /* ── AVISO INTRO ─────────────────────────────────────────── */
+  .aviso-intro {
+    background: var(--azul-claro);
+    border-left: 4px solid var(--azul-med);
+    border-radius: 0 var(--radio) var(--radio) 0;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: var(--azul);
+    line-height: 1.6;
+  }
+  .aviso-intro strong { color: var(--azul); }
+
+  /* ── SECCIÓN DE DATOS PACIENTE ──────────────────────────── */
+  .datos-paciente {
+    background: white;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 20px 22px;
+    margin-bottom: 20px;
+  }
+  .datos-paciente h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--azul);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .datos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 540px) { .datos-grid { grid-template-columns: 1fr; } }
+  .dato-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--gris-3);
+    margin-bottom: 4px;
+  }
+  .dato-field input, .dato-field select {
+    width: 100%;
+    padding: 8px 11px;
+    border: 1.5px solid var(--gris-2);
+    border-radius: var(--radio-sm);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    color: var(--gris-txt);
+    background: var(--gris-1);
+    transition: border-color .2s;
+    outline: none;
+  }
+  .dato-field input:focus, .dato-field select:focus {
+    border-color: var(--azul-med);
+    background: white;
+  }
+
+  /* ── BLOQUES ─────────────────────────────────────────────── */
+  .bloque {
+    background: white;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    margin-bottom: 16px;
+    overflow: hidden;
+    border: 1.5px solid transparent;
+    transition: border-color .2s;
+  }
+  .bloque.activo { border-color: var(--azul-med); }
+  .bloque.positivo { border-color: var(--verde); }
+  .bloque.advertencia { border-color: var(--naranja); }
+
+  .bloque-header {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    background: white;
+    transition: background .15s;
+  }
+  .bloque-header:hover { background: var(--gris-1); }
+  .bloque-num {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--azul);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .bloque-titulo {
+    flex: 1;
+    font-family: 'Source Serif 4', serif;
+    font-size: .98rem;
+    font-weight: 600;
+    color: var(--gris-txt);
+    line-height: 1.3;
+  }
+  .bloque-subtitulo {
+    font-size: 11px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 400;
+    color: var(--gris-3);
+    margin-top: 2px;
+  }
+  .bloque-estado {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--gris-2);
+    color: var(--gris-3);
+    white-space: nowrap;
+  }
+  .bloque.positivo .bloque-estado { background: var(--verde-claro); color: var(--verde); }
+  .bloque.advertencia .bloque-estado { background: #fef3e8; color: var(--naranja); }
+  .bloque-chevron {
+    font-size: 16px;
+    color: var(--gris-3);
+    transition: transform .25s;
+    flex-shrink: 0;
+  }
+  .bloque.abierto .bloque-chevron { transform: rotate(180deg); }
+
+  .bloque-body {
+    display: none;
+    padding: 0 18px 18px;
+    border-top: 1px solid var(--gris-2);
+  }
+  .bloque.abierto .bloque-body { display: block; }
+
+  /* ── PREGUNTA SORPRESA (especial) ───────────────────────── */
+  .ps-container {
+    background: white;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    margin-bottom: 16px;
+    overflow: hidden;
+    border: 2px solid var(--azul);
+  }
+  .ps-header {
+    background: var(--azul);
+    padding: 14px 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .ps-header .bloque-num { background: white; color: var(--azul); }
+  .ps-header .bloque-titulo { color: white; }
+  .ps-header .bloque-subtitulo { color: rgba(255,255,255,.7); }
+  .ps-body { padding: 18px; }
+
+  /* ── PREGUNTA SÍ/NO ──────────────────────────────────────── */
+  .pregunta {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--gris-1);
+  }
+  .pregunta:last-child { border-bottom: none; }
+  .pregunta-texto {
+    font-size: 14px;
+    color: var(--gris-txt);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .pregunta-criterio {
+    font-size: 12px;
+    color: var(--gris-3);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .opciones-radio {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .opcion-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border: 1.5px solid var(--gris-2);
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    background: var(--gris-1);
+    color: var(--gris-txt);
+    transition: all .15s;
+    user-select: none;
+  }
+  .opcion-btn:hover { border-color: var(--azul-med); background: var(--azul-claro); }
+  .opcion-btn.sel-si { background: var(--verde); border-color: var(--verde); color: white; }
+  .opcion-btn.sel-no { background: var(--gris-2); border-color: var(--gris-2); color: var(--gris-txt); }
+  .opcion-btn.sel-si-warn { background: var(--naranja); border-color: var(--naranja); color: white; }
+  .opcion-btn.sel-no-ok { background: #e8f7ef; border-color: var(--verde); color: var(--verde); }
+
+  /* PS especial */
+  .ps-radio-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .ps-btn {
+    flex: 1;
+    min-width: 200px;
+    padding: 14px 18px;
+    border: 2px solid var(--gris-2);
+    border-radius: var(--radio);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    background: var(--gris-1);
+    color: var(--gris-txt);
+    text-align: center;
+    transition: all .15s;
+    line-height: 1.4;
+  }
+  .ps-btn .ps-tag { font-size: 11px; font-weight: 700; letter-spacing: .05em; display: block; margin-bottom: 4px; }
+  .ps-btn:hover { border-color: var(--azul-med); background: var(--azul-claro); }
+  .ps-btn.ps-positivo { background: #fff3e8; border-color: var(--naranja); color: var(--naranja); }
+  .ps-btn.ps-positivo .ps-tag { color: var(--naranja); }
+  .ps-btn.ps-negativo { background: var(--gris-2); border-color: var(--gris-2); color: #666; }
+  .ps-btn.ps-negativo .ps-tag { color: #666; }
+
+  /* ── SUBITEM ENFERMEDAD DESPLEGABLE ─────────────────────── */
+  .enfermedad-item {
+    border: 1px solid var(--gris-2);
+    border-radius: var(--radio-sm);
+    margin: 6px 0;
+    overflow: hidden;
+  }
+  .enfermedad-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    background: var(--gris-1);
+    transition: background .15s;
+    user-select: none;
+  }
+  .enfermedad-header:hover { background: var(--azul-claro); }
+  .enfermedad-nombre { flex: 1; font-size: 13px; font-weight: 600; color: var(--azul); }
+  .enfermedad-chevron { font-size: 13px; color: var(--gris-3); transition: transform .2s; }
+  .enfermedad-item.abierto .enfermedad-chevron { transform: rotate(180deg); }
+  .enfermedad-body { display: none; padding: 12px 14px; background: white; }
+  .enfermedad-item.abierto .enfermedad-body { display: block; }
+  .enf-criterio { font-size: 12.5px; color: var(--gris-txt); margin-bottom: 6px; display: flex; align-items: flex-start; gap: 6px; }
+  .enf-criterio::before { content: "•"; color: var(--azul-med); font-size: 16px; line-height: 1; flex-shrink: 0; margin-top: -1px; }
+  .enf-check { margin-top: 10px; }
+
+  /* ── RESULTADO ──────────────────────────────────────────── */
+  #resultado {
+    display: none;
+    margin-top: 28px;
+    border-radius: var(--radio);
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,.12);
+    animation: fadeUp .4s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .resultado-header {
+    padding: 20px 24px;
+    color: white;
+  }
+  .resultado-header.positivo { background: linear-gradient(135deg, #1a7a4f, #2ecc71 200%); }
+  .resultado-header.negativo { background: linear-gradient(135deg, #1a4f7a, #2980b9 200%); }
+  .resultado-header.incompleto { background: linear-gradient(135deg, #7f8c8d, #95a5a6 200%); }
+  .resultado-etiqueta {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    opacity: .8;
+    margin-bottom: 6px;
+  }
+  .resultado-titulo {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(1.3rem, 4vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .resultado-subtitulo { font-size: 13px; opacity: .85; margin-top: 6px; }
+  .resultado-body { background: white; padding: 20px 24px; }
+  .resultado-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .resultado-kpi {
+    background: var(--gris-1);
+    border-radius: var(--radio-sm);
+    padding: 12px;
+    text-align: center;
+  }
+  .kpi-valor { font-size: 1.7rem; font-weight: 700; color: var(--azul); line-height: 1; }
+  .kpi-label { font-size: 11px; color: var(--gris-3); margin-top: 4px; font-weight: 500; }
+  .resultado-desc { font-size: 13.5px; color: var(--gris-txt); line-height: 1.65; }
+  .resultado-alerta {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radio-sm);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .alerta-roja { background: #fdecea; border-left: 4px solid var(--rojo); color: #7b1e1e; }
+  .alerta-verde { background: var(--verde-claro); border-left: 4px solid var(--verde); color: #1a4f2e; }
+  .alerta-azul { background: var(--azul-claro); border-left: 4px solid var(--azul); color: var(--azul); }
+
+  /* ── ESTADIO PRONÓSTICO ─────────────────────────────────── */
+  .estadio-barra {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0 6px;
+    height: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .estadio-seg {
+    flex: 1;
+    border-radius: 0;
+    background: var(--gris-2);
+    transition: background .3s;
+  }
+  .estadio-seg:first-child { border-radius: 10px 0 0 10px; }
+  .estadio-seg:last-child { border-radius: 0 10px 10px 0; }
+  .estadio-seg.activo-1 { background: #f39c12; }
+  .estadio-seg.activo-2 { background: #e67e22; }
+  .estadio-seg.activo-3 { background: var(--rojo); }
+  .estadio-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--gris-3); }
+
+  /* ── BTN CALCULAR ────────────────────────────────────────── */
+  .btn-calcular {
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+    padding: 15px;
+    background: var(--azul);
+    color: white;
+    border: none;
+    border-radius: var(--radio);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    box-shadow: 0 3px 12px rgba(26,79,122,.35);
+  }
+  .btn-calcular:hover { background: var(--azul-med); }
+  .btn-calcular:active { transform: scale(.99); }
+
+  .btn-reset {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px;
+    background: transparent;
+    color: var(--gris-3);
+    border: 1.5px solid var(--gris-2);
+    border-radius: var(--radio);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .btn-reset:hover { border-color: var(--rojo); color: var(--rojo); background: #fdecea; }
+
+  /* ── PIE ─────────────────────────────────────────────────── */
+  footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--gris-3);
+    padding: 20px;
+    margin-top: 20px;
+    line-height: 1.7;
+  }
+  footer a { color: var(--azul-med); text-decoration: none; }
+
+  /* ── PROGRESO ────────────────────────────────────────────── */
+  .progreso-bar {
+    height: 3px;
+    background: var(--gris-2);
+    border-radius: 3px;
+    margin-bottom: 22px;
+    overflow: hidden;
+  }
+  .progreso-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--azul), var(--azul-med));
+    border-radius: 3px;
+    transition: width .4s ease;
+    width: 0%;
+  }
+
+  /* ── TOOLTIP ─────────────────────────────────────────────── */
+  .tooltip {
+    display: inline-block;
+    width: 16px; height: 16px;
+    background: var(--gris-3);
+    color: white;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 16px;
+    cursor: help;
+    margin-left: 4px;
+    vertical-align: middle;
+    position: relative;
+  }
+  .tooltip::after {
+    content: attr(data-tip);
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gris-txt);
+    color: white;
+    font-size: 11px;
+    font-weight: 400;
+    padding: 6px 10px;
+    border-radius: 6px;
+    width: 220px;
+    line-height: 1.5;
+    z-index: 200;
+    text-align: left;
+    pointer-events: none;
+  }
+  .tooltip:hover::after { display: block; }
+
+  @media print {
+    header { position: static; }
+    .btn-calcular, .btn-reset, .progreso-bar { display: none; }
+    .bloque-body { display: block !important; }
+    .enfermedad-body { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img
+        src="https://serviciodesaludnuble.cl/portal/wp-content/themes/ssnuble-v3/elementos/logos/logo20Ges.svg"
+        alt="Servicio de Salud Ñuble"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      >
+      <div class="logo-fallback" style="display:none;">
+        <div class="cross">+</div>
+        <div class="texto">Servicio de<br>Salud Ñuble</div>
+      </div>
+    </div>
+    <div class="header-title">
+      <h1>Instrumento NECPAL 4.0</h1>
+      <p>Identificación de Necesidades Paliativas · Red Asistencial Ñuble</p>
+    </div>
+    <span class="badge-version">v4.0 · 2021</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="aviso-intro">
+    <strong>Herramienta de uso profesional.</strong> Instrumento NECPAL 4.0 desarrollado por la Cátedra de Cuidados Paliativos UVic-UCC y SECPAL. Identifica personas con enfermedades crónicas avanzadas y necesidad de atención paliativa.
+    Un resultado <strong>NECPAL positivo</strong> requiere Pregunta Sorpresa (+) <em>más</em> al menos un parámetro adicional positivo.
+  </div>
+
+  <div class="progreso-bar"><div class="progreso-fill" id="progresoFill"></div></div>
+
+  <!-- DATOS PACIENTE -->
+  <div class="datos-paciente">
+    <h2>📋 Datos del Paciente</h2>
+    <div class="datos-grid">
+      <div class="dato-field">
+        <label>Nombre / RUT (opcional)</label>
+        <input type="text" id="nombre" placeholder="Identificación del paciente">
+      </div>
+      <div class="dato-field">
+        <label>Fecha de evaluación</label>
+        <input type="date" id="fecha">
+      </div>
+      <div class="dato-field">
+        <label>Servicio / Establecimiento</label>
+        <input type="text" id="servicio" placeholder="Hospital, CESFAM, etc.">
+      </div>
+      <div class="dato-field">
+        <label>Profesional evaluador</label>
+        <input type="text" id="evaluador" placeholder="Nombre del profesional">
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ BLOQUE 1: PREGUNTA SORPRESA ══ -->
+  <div class="ps-container" id="bloque-ps">
+    <div class="ps-header">
+      <div class="bloque-num">1</div>
+      <div class="bloque-titulo">
+        Pregunta Sorpresa (PS)
+        <div class="bloque-subtitulo">A / entre profesionales que conocen al paciente · Obligatoria</div>
+      </div>
+    </div>
+    <div class="ps-body">
+      <div class="pregunta-texto" style="font-size:15px; font-weight:500; margin-bottom:12px;">
+        ¿Le <strong>sorprendería</strong> que este paciente muriese a lo largo del próximo año?
+        <span class="tooltip" data-tip="Si la respuesta es NO (no me sorprendería), la PS es positiva. Se requiere PS positiva + al menos 1 parámetro adicional para NECPAL+.">?</span>
+      </div>
+      <div class="ps-radio-group">
+        <button class="ps-btn" id="ps-si" onclick="seleccionarPS('si')">
+          <span class="ps-tag">PS NEGATIVA</span>
+          ✅ Sí, me sorprendería<br>
+          <small style="opacity:.7">El paciente no se identifica en este momento</small>
+        </button>
+        <button class="ps-btn" id="ps-no" onclick="seleccionarPS('no')">
+          <span class="ps-tag">PS POSITIVA (+)</span>
+          ⚠️ No, no me sorprendería<br>
+          <small style="opacity:.7">Continuar con los bloques siguientes</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ BLOQUE 2: DEMANDA / NECESIDAD ══ -->
+  <div class="bloque" id="bloque-2">
+    <div class="bloque-header" onclick="toggleBloque('bloque-2')">
+      <div class="bloque-num">2</div>
+      <div class="bloque-titulo">
+        Demanda o Necesidad
+        <div class="bloque-subtitulo">Expresión del paciente, familia o equipo</div>
+      </div>
+      <span class="bloque-estado" id="estado-2">Sin responder</span>
+      <span class="bloque-chevron">▼</span>
+    </div>
+    <div class="bloque-body">
+      <div class="pregunta" data-bloque="2" data-id="demanda">
+        <div class="pregunta-texto">¿Ha habido alguna expresión <strong>implícita o explícita</strong> de limitación de esfuerzo terapéutico o demanda de atención paliativa de paciente, familia, o miembros del equipo?</div>
+        <div class="opciones-radio">
+          <button class="opcion-btn" onclick="seleccionar(this,'si','2','demanda')">✓ Sí</button>
+          <button class="opcion-btn" onclick="seleccionar(this,'no','2','demanda')">✕ No</button>
+        </div>
+      </div>
+      <div class="pregunta" data-bloque="2" data-id="necesidad">
+        <div class="pregunta-texto">¿Se ha identificado una <strong>necesidad de atención paliativa</strong> por parte de profesionales del equipo?</div>
+        <div class="opciones-radio">
+          <button class="opcion-btn" onclick="seleccionar(this,'si','2','necesidad')">✓ Sí</button>
+          <button class="opcion-btn" onclick="seleccionar(this,'no','2','necesidad')">✕ No</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ BLOQUE 3: INDICADORES GENERALES ══ -->
+  <div class="bloque" id="bloque-3">
+    <div class="bloque-header" onclick="toggleBloque('bloque-3')">
+      <div class="bloque-num">3</div>
+      <div class="bloque-titulo">
+        Indicadores Clínicos Generales de Progresión
+        <div class="bloque-subtitulo">Últimos 6 meses · No atribuibles a proceso intercurrente reversible</div>
+      </div>
+      <span class="bloque-estado" id="estado-3">Sin responder</span>
+      <span class="bloque-chevron">▼</span>
+    </div>
+    <div class="bloque-body">
+
+      <div class="pregunta" data-bloque="3" data-id="nutricional">
+        <div class="pregunta-texto">Declive nutricional</div>
+        <div class="pregunta-criterio">Pérdida de peso &gt; 10% en los últimos 6 meses</div>
+        <div class="opciones-radio">
+          <button class="opcion-btn" onclick="seleccionar(this,'si','3','nutricional')">✓ Sí</button>
+          <button class="opcion-btn" onclick="seleccionar(this,'no','3','nutricional')">✕ No</button>
+        </div>
+      </div>
+
+      <div class="pregunta" data-bloque="3" data-id="funcional">
+        <div class="pregunta-texto">Declive funcional</div>
+        <div class="pregunta-criterio">Deterioro Karnofsky o Barthel &gt; 30% · Pérdida de &gt; 2 actividades básicas de la vida diaria (ABVD)</div>
+        <div class="opciones-radio">
+          <button class="opcion-btn" onclick="seleccionar(this,'si','3','funcional')">✓ Sí</button>
+          <button class="opcion-btn" onclick="seleccionar(this,'no','3','funcional')">✕ No</button>
+        </div>
+      </div>
+
+      <div class="pregunta" data-bloque="3" data-id="cognitivo">
+        <div class="pregunta-texto">Declive cognitivo</div>
+        <div class="pregunta-criterio">Pérdida ≥ 5 puntos en Minimental (MEC) o ≥ 3 puntos en Pfeiffer</div>
+        <div class="opciones-radio">
+          <button class="opcion-btn" onclick="seleccionar(this,'si','3','cognitivo')">✓ Sí</button>
+          <button class="opcion-btn" onclick="seleccionar(this,'no','3','cognitivo')">✕ No</button>
+        </div>
+      </div>
+
+      <div class="pregunta" data-bloque="3" data-id="dependencia">
+        <div class="pregunta-texto">Dependencia severa</div>
+        <div class="pregunta-criterio">Karnofsky &lt; 50 o Barthel &lt; 20</div>
+        <div class="opciones-radio">
+          <button class="opcion-btn" onclick="seleccionar(this,'si','3','dependencia')">✓ Sí</button>
+          <button class="opcion-btn" onclick="seleccionar(this,'no','3','dependencia')">✕ No</button>
+        </div>
+      </div>
+
+      <div class="pregunta" data-bloque="3" data-id="geriatrico">
+        <div class="pregunta-texto">Síndromes geriátricos</div>
+        <div class="pregunta-criterio">≥ 2 de los siguientes (recurrentes o persistentes): caídas · úlceras por presión · disfagia · delirium · infecciones a repetición</div>
+        <div class="opciones-radio">
+          <button class="opcion-btn" onclick="seleccionar(this,'si','3','geriatrico')">✓ Sí</button>
+          <button class="opcion-btn" onclick="seleccionar(this,'no','3','geriatrico')">✕ No</button>
+        </div>
+      </div>
+
+      <div class="pregunta" data-bloque="3" data-id="sintomas">
+        <div class="pregunta-texto">Síntomas persistentes o refractarios</div>
+        <div class="pregunta-criterio">≥ 2 síntomas persistentes: dolor · debilidad · anorexia · disnea · náuseas · síntomas digestivos</div>
+        <div class="opciones-radio">
+          <button class="opcion-btn" onclick="seleccionar(this,'si','3','sintomas')">✓ Sí</button>
+          <button class="opcion-btn" onclick="seleccionar(this,'no','3','sintomas')">✕ No</button>
+        </div>
+      </div>
+
+      <div class="pregunta" data-bloque="3" data-id="distres">
+        <div class="pregunta-texto">Aspectos psicosociales: Distrés emocional o trastorno adaptativo severo</div>
+        <div class="pregunta-criterio">Detección de Malestar Emocional (DME) &gt; 9</div>
+        <div class="opciones-radio">
+          <button class="opcion-btn" onclick="seleccionar(this,'si','3','distres')">✓ Sí</button>
+          <button class="opcion-btn" onclick="seleccionar(this,'no','3','distres')">✕ No</button>
+        </div>
+      </div>
+
+      <div class="pregunta" data-bloque="3" data-id="vulnerabilidad">
+        <div class="pregunta-texto">Vulnerabilidad social severa</div>
+        <div class="pregunta-criterio">Valoración social y familiar: aislamiento, ausencia de cuidador, precariedad económica severa</div>
+        <div class="opciones-radio">
+          <button class="opcion-btn" onclick="seleccionar(this,'si','3','vulnerabilidad')">✓ Sí</button>
+          <button class="opcion-btn" onclick="seleccionar(this,'no','3','vulnerabilidad')">✕ No</button>
+        </div>
+      </div>
+
+      <div class="pregunta" data-bloque="3" data-id="multimorbilidad">
+        <div class="pregunta-texto">Multimorbilidad</div>
+        <div class="pregunta-criterio">&gt; 2 enfermedades o condiciones crónicas avanzadas (de la lista de indicadores específicos)</div>
+        <div class="opciones-radio">
+          <button class="opcion-btn" onclick="seleccionar(this,'si','3','multimorbilidad')">✓ Sí</button>
+          <button class="opcion-btn" onclick="seleccionar(this,'no','3','multimorbilidad')">✕ No</button>
+        </div>
+      </div>
+
+      <div class="pregunta" data-bloque="3" data-id="recursos">
+        <div class="pregunta-texto">Uso de recursos / aumento de demanda</div>
+        <div class="pregunta-criterio">&gt; 2 ingresos urgentes o no planificados en los últimos 6 meses · O aumento de intensidad de intervenciones (atención domiciliaria, enfermería, etc.)</div>
+        <div class="opciones-radio">
+          <button class="opcion-btn" onclick="seleccionar(this,'si','3','recursos')">✓ Sí</button>
+          <button class="opcion-btn" onclick="seleccionar(this,'no','3','recursos')">✕ No</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ BLOQUE 4: INDICADORES ESPECÍFICOS ══ -->
+  <div class="bloque" id="bloque-4">
+    <div class="bloque-header" onclick="toggleBloque('bloque-4')">
+      <div class="bloque-num">4</div>
+      <div class="bloque-titulo">
+        Indicadores Específicos por Enfermedad
+        <div class="bloque-subtitulo">Severidad / progresión según patología base del paciente</div>
+      </div>
+      <span class="bloque-estado" id="estado-4">Sin responder</span>
+      <span class="bloque-chevron">▼</span>
+    </div>
+    <div class="bloque-body">
+      <p style="font-size:12.5px; color:var(--gris-3); margin-bottom:12px;">Expanda la enfermedad del paciente y evalúe si cumple los criterios de severidad/progresión. El bloque es positivo si <strong>alguna enfermedad aplica</strong>.</p>
+
+      <!-- CÁNCER -->
+      <div class="enfermedad-item" id="enf-cancer">
+        <div class="enfermedad-header" onclick="toggleEnf('enf-cancer')">
+          <span style="font-size:18px;">🔴</span>
+          <span class="enfermedad-nombre">Cáncer / Enfermedad Oncológica</span>
+          <span class="enfermedad-chevron">▼</span>
+        </div>
+        <div class="enfermedad-body">
+          <div class="enf-criterio">Cáncer metastásico avanzado o progresivo con tratamiento activo no tolerable o no indicado</div>
+          <div class="enf-criterio">ECOG / Karnofsky en declive (&lt;50%)</div>
+          <div class="enf-criterio">Complicaciones tumorales graves: hipercalcemia, derrames, obstrucción, caquexia severa</div>
+          <div class="enf-criterio">Progresión tumoral documentada pese a tratamiento</div>
+          <div class="enf-check pregunta">
+            <div class="pregunta-texto">¿Cumple criterios de enfermedad oncológica avanzada?</div>
+            <div class="opciones-radio">
+              <button class="opcion-btn" onclick="seleccionar(this,'si','4','cancer')">✓ Sí</button>
+              <button class="opcion-btn" onclick="seleccionar(this,'no','4','cancer')">✕ No / No aplica</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EPOC -->
+      <div class="enfermedad-item" id="enf-epoc">
+        <div class="enfermedad-header" onclick="toggleEnf('enf-epoc')">
+          <span style="font-size:18px;">💨</span>
+          <span class="enfermedad-nombre">EPOC / Enfermedad Pulmonar Avanzada</span>
+          <span class="enfermedad-chevron">▼</span>
+        </div>
+        <div class="enfermedad-body">
+          <div class="enf-criterio">EPOC grave: FEV₁ &lt; 30% del teórico (GOLD IV)</div>
+          <div class="enf-criterio">Disnea grave en reposo o mínimo esfuerzo (mMRC 4)</div>
+          <div class="enf-criterio">≥ 3 hospitalizaciones por agudización en el último año</div>
+          <div class="enf-criterio">Oxigenoterapia crónica domiciliaria (OCD) o ventilación mecánica no invasiva (VMNI)</div>
+          <div class="enf-criterio">Cor pulmonale, caquexia o pérdida de peso significativa</div>
+          <div class="enf-check pregunta">
+            <div class="pregunta-texto">¿Cumple criterios de EPOC o enfermedad pulmonar avanzada?</div>
+            <div class="opciones-radio">
+              <button class="opcion-btn" onclick="seleccionar(this,'si','4','epoc')">✓ Sí</button>
+              <button class="opcion-btn" onclick="seleccionar(this,'no','4','epoc')">✕ No / No aplica</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ICC -->
+      <div class="enfermedad-item" id="enf-icc">
+        <div class="enfermedad-header" onclick="toggleEnf('enf-icc')">
+          <span style="font-size:18px;">❤️</span>
+          <span class="enfermedad-nombre">Insuficiencia Cardíaca Crónica (ICC)</span>
+          <span class="enfermedad-chevron">▼</span>
+        </div>
+        <div class="enfermedad-body">
+          <div class="enf-criterio">ICC avanzada: NYHA clase III-IV persistente pese a tratamiento óptimo</div>
+          <div class="enf-criterio">FEVI &lt; 20% o insuficiencia cardíaca con fracción de eyección preservada avanzada</div>
+          <div class="enf-criterio">Hospitalización frecuente por descompensación (&gt; 2 en 6 meses)</div>
+          <div class="enf-criterio">Síntomas refractarios: disnea, edemas, fatiga extrema sin respuesta al tratamiento</div>
+          <div class="enf-check pregunta">
+            <div class="pregunta-texto">¿Cumple criterios de ICC avanzada?</div>
+            <div class="opciones-radio">
+              <button class="opcion-btn" onclick="seleccionar(this,'si','4','icc')">✓ Sí</button>
+              <button class="opcion-btn" onclick="seleccionar(this,'no','4','icc')">✕ No / No aplica</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HEPÁTICA -->
+      <div class="enfermedad-item" id="enf-hepatica">
+        <div class="enfermedad-header" onclick="toggleEnf('enf-hepatica')">
+          <span style="font-size:18px;">🟡</span>
+          <span class="enfermedad-nombre">Insuficiencia Hepática Crónica Avanzada</span>
+          <span class="enfermedad-chevron">▼</span>
+        </div>
+        <div class="enfermedad-body">
+          <div class="enf-criterio">Cirrosis Child-Pugh C (≥ 10 puntos) o MELD ≥ 15-20</div>
+          <div class="enf-criterio">Complicaciones severas: ascitis refractaria · encefalopatía hepática recurrente · sangrado variceal</div>
+          <div class="enf-criterio">Carcinoma hepatocelular avanzado</div>
+          <div class="enf-criterio">No candidato a trasplante hepático</div>
+          <div class="enf-check pregunta">
+            <div class="pregunta-texto">¿Cumple criterios de enfermedad hepática avanzada?</div>
+            <div class="opciones-radio">
+              <button class="opcion-btn" onclick="seleccionar(this,'si','4','hepatica')">✓ Sí</button>
+              <button class="opcion-btn" onclick="seleccionar(this,'no','4','hepatica')">✕ No / No aplica</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RENAL -->
+      <div class="enfermedad-item" id="enf-renal">
+        <div class="enfermedad-header" onclick="toggleEnf('enf-renal')">
+          <span style="font-size:18px;">🟠</span>
+          <span class="enfermedad-nombre">Insuficiencia Renal Crónica Avanzada</span>
+          <span class="enfermedad-chevron">▼</span>
+        </div>
+        <div class="enfermedad-body">
+          <div class="enf-criterio">IRC estadio 5 (TFGe &lt; 15 mL/min/1.73m²) sin diálisis, o en diálisis con mal pronóstico</div>
+          <div class="enf-criterio">Decisión consensuada de no iniciar o retirar diálisis</div>
+          <div class="enf-criterio">Complicaciones severas: uremia refractaria, anemia grave, acidosis metabólica persistente</div>
+          <div class="enf-criterio">IRC con comorbilidades mayores (diabetes, ICC) que condicionan mal pronóstico</div>
+          <div class="enf-check pregunta">
+            <div class="pregunta-texto">¿Cumple criterios de IRC avanzada?</div>
+            <div class="opciones-radio">
+              <button class="opcion-btn" onclick="seleccionar(this,'si','4','renal')">✓ Sí</button>
+              <button class="opcion-btn" onclick="seleccionar(this,'no','4','renal')">✕ No / No aplica</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACV -->
+      <div class="enfermedad-item" id="enf-acv">
+        <div class="enfermedad-header" onclick="toggleEnf('enf-acv')">
+          <span style="font-size:18px;">🧠</span>
+          <span class="enfermedad-nombre">ACV / Enfermedad Cerebrovascular Crónica</span>
+          <span class="enfermedad-chevron">▼</span>
+        </div>
+        <div class="enfermedad-body">
+          <div class="enf-criterio">Secuelas graves: afasia severa, hemiplejia, dependencia total (Barthel &lt; 20)</div>
+          <div class="enf-criterio">Disfagia con aspiraciones recurrentes o neumonías a repetición</div>
+          <div class="enf-criterio">ACV recurrente con deterioro neurológico progresivo</div>
+          <div class="enf-criterio">Sin potencial de rehabilitación, con evolución tórpida</div>
+          <div class="enf-check pregunta">
+            <div class="pregunta-texto">¿Cumple criterios de ACV con secuelas graves o enfermedad cerebrovascular avanzada?</div>
+            <div class="opciones-radio">
+              <button class="opcion-btn" onclick="seleccionar(this,'si','4','acv')">✓ Sí</button>
+              <button class="opcion-btn" onclick="seleccionar(this,'no','4','acv')">✕ No / No aplica</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEMENCIA -->
+      <div class="enfermedad-item" id="enf-demencia">
+        <div class="enfermedad-header" onclick="toggleEnf('enf-demencia')">
+          <span style="font-size:18px;">🔵</span>
+          <span class="enfermedad-nombre">Demencia Avanzada</span>
+          <span class="enfermedad-chevron">▼</span>
+        </div>
+        <div class="enfermedad-body">
+          <div class="enf-criterio">GDS-FAST 7 (pérdida progresiva de capacidades verbales y motoras)</div>
+          <div class="enf-criterio">Minimental State &lt; 6/30 (deterioro cognitivo severo)</div>
+          <div class="enf-criterio">Incapacidad de deambular, vestirse o higiene sin ayuda total</div>
+          <div class="enf-criterio">Complicaciones: neumonías aspirativas, infecciones recurrentes, desnutrición grave (&gt;10% peso en 6 meses)</div>
+          <div class="enf-check pregunta">
+            <div class="pregunta-texto">¿Cumple criterios de demencia avanzada?</div>
+            <div class="opciones-radio">
+              <button class="opcion-btn" onclick="seleccionar(this,'si','4','demencia')">✓ Sí</button>
+              <button class="opcion-btn" onclick="seleccionar(this,'no','4','demencia')">✕ No / No aplica</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEURODEGENERATIVAS -->
+      <div class="enfermedad-item" id="enf-neuro">
+        <div class="enfermedad-header" onclick="toggleEnf('enf-neuro')">
+          <span style="font-size:18px;">🟣</span>
+          <span class="enfermedad-nombre">Enfermedades Neurodegenerativas</span>
+          <span class="enfermedad-chevron">▼</span>
+        </div>
+        <div class="enfermedad-body">
+          <div class="enf-criterio">ELA/SLA: insuficiencia respiratoria (CVF &lt; 50%) · disfagia grave · dependencia total</div>
+          <div class="enf-criterio">Parkinson avanzado: caídas frecuentes, disfagia, demencia, psicosis, dependencia</div>
+          <div class="enf-criterio">EM: EDSS &gt; 8, encamamiento, dependencia total para ABVD</div>
+          <div class="enf-criterio">Huntington: estadio 5 con pérdida completa de autonomía</div>
+          <div class="enf-criterio">Otras: declive neurológico rápido y progresivo con dependencia severa</div>
+          <div class="enf-check pregunta">
+            <div class="pregunta-texto">¿Cumple criterios de enfermedad neurodegenerativa avanzada?</div>
+            <div class="opciones-radio">
+              <button class="opcion-btn" onclick="seleccionar(this,'si','4','neuro')">✓ Sí</button>
+              <button class="opcion-btn" onclick="seleccionar(this,'no','4','neuro')">✕ No / No aplica</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIH/SIDA -->
+      <div class="enfermedad-item" id="enf-sida">
+        <div class="enfermedad-header" onclick="toggleEnf('enf-sida')">
+          <span style="font-size:18px;">🔶</span>
+          <span class="enfermedad-nombre">VIH / SIDA Avanzado</span>
+          <span class="enfermedad-chevron">▼</span>
+        </div>
+        <div class="enfermedad-body">
+          <div class="enf-criterio">SIDA en estadio C (CDC): CD4 &lt; 100 células/μL con infecciones oportunistas graves</div>
+          <div class="enf-criterio">Progresión pese a terapia antirretroviral activa (TARV)</div>
+          <div class="enf-criterio">Multirresistencia o imposibilidad de TARV efectivo</div>
+          <div class="enf-criterio">Caquexia, demencia por VIH, o complicaciones oncológicas (sarcoma de Kaposi avanzado, linfoma)</div>
+          <div class="enf-check pregunta">
+            <div class="pregunta-texto">¿Cumple criterios de VIH/SIDA avanzado?</div>
+            <div class="opciones-radio">
+              <button class="opcion-btn" onclick="seleccionar(this,'si','4','sida')">✓ Sí</button>
+              <button class="opcion-btn" onclick="seleccionar(this,'no','4','sida')">✕ No / No aplica</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OTRAS -->
+      <div class="enfermedad-item" id="enf-otras">
+        <div class="enfermedad-header" onclick="toggleEnf('enf-otras')">
+          <span style="font-size:18px;">⚪</span>
+          <span class="enfermedad-nombre">Otras enfermedades crónicas avanzadas</span>
+          <span class="enfermedad-chevron">▼</span>
+        </div>
+        <div class="enfermedad-body">
+          <div class="enf-criterio">Diabetes mellitus con complicaciones orgánicas múltiples graves</div>
+          <div class="enf-criterio">Enfermedades autoinmunes severas con daño multiorgánico</div>
+          <div class="enf-criterio">Enfermedades metabólicas, hematológicas u otras con trayectoria de deterioro sostenido</div>
+          <div class="enf-criterio">Fragilidad avanzada documentada con comorbilidad grave</div>
+          <div class="enf-check pregunta">
+            <div class="pregunta-texto">¿Cumple criterios de otra enfermedad crónica avanzada con pronóstico limitado?</div>
+            <div class="opciones-radio">
+              <button class="opcion-btn" onclick="seleccionar(this,'si','4','otras')">✓ Sí</button>
+              <button class="opcion-btn" onclick="seleccionar(this,'no','4','otras')">✕ No / No aplica</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /bloque-body -->
+  </div><!-- /bloque-4 -->
+
+  <button class="btn-calcular" onclick="calcularNECPAL()">Calcular Resultado NECPAL 4.0</button>
+  <button class="btn-reset" onclick="reiniciar()">↺ Reiniciar evaluación</button>
+
+  <!-- RESULTADO -->
+  <div id="resultado">
+    <div class="resultado-header" id="resultado-header">
+      <div class="resultado-etiqueta" id="resultado-etiqueta">RESULTADO</div>
+      <div class="resultado-titulo" id="resultado-titulo"></div>
+      <div class="resultado-subtitulo" id="resultado-subtitulo"></div>
+    </div>
+    <div class="resultado-body">
+      <div class="resultado-grid">
+        <div class="resultado-kpi">
+          <div class="kpi-valor" id="kpi-total">—</div>
+          <div class="kpi-label">Parámetros positivos</div>
+        </div>
+        <div class="resultado-kpi">
+          <div class="kpi-valor" id="kpi-ps">—</div>
+          <div class="kpi-label">Pregunta Sorpresa</div>
+        </div>
+        <div class="resultado-kpi">
+          <div class="kpi-valor" id="kpi-estadio">—</div>
+          <div class="kpi-label">Estadio evolutivo</div>
+        </div>
+      </div>
+
+      <div style="margin:12px 0;">
+        <div style="font-size:11px; font-weight:700; color:var(--gris-3); letter-spacing:.05em; margin-bottom:6px;">ESTADIO PRONÓSTICO (parámetros positivos)</div>
+        <div class="estadio-barra" id="estadio-barra">
+          <div class="estadio-seg" id="seg1"></div>
+          <div class="estadio-seg" id="seg2"></div>
+          <div class="estadio-seg" id="seg3"></div>
+        </div>
+        <div class="estadio-labels">
+          <span>Estadio 1 (1–2)</span>
+          <span>Estadio 2 (3–4)</span>
+          <span>Estadio 3 (5–6)</span>
+        </div>
+      </div>
+
+      <div class="resultado-desc" id="resultado-desc"></div>
+      <div id="resultado-alerta-box"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Instrumento NECPAL 4.0 · Cátedra de Cuidados Paliativos UVic-UCC / SECPAL · 2021<br>
+  Digitalizado para la Red Asistencial del <strong>Servicio de Salud Ñuble</strong> · Ministerio de Salud, Gobierno de Chile<br>
+  <small style="color:#bbb;">Esta herramienta es de apoyo clínico. Los resultados deben ser interpretados por profesionales de salud capacitados.</small>
+</footer>
+
+<script>
+  // ── ESTADO ────────────────────────────────────────────────
+  const estado = {
+    ps: null,      // 'si' = sorprendería (PS-), 'no' = no sorprendería (PS+)
+    b2: {},        // demanda, necesidad
+    b3: {},        // indicadores generales
+    b4: {}         // indicadores específicos
+  };
+
+  // Inicializar fecha
+  document.getElementById('fecha').valueAsDate = new Date();
+
+  // ── PREGUNTA SORPRESA ─────────────────────────────────────
+  function seleccionarPS(val) {
+    estado.ps = val;
+    const btnSi = document.getElementById('ps-si');
+    const btnNo = document.getElementById('ps-no');
+    btnSi.className = 'ps-btn' + (val === 'si' ? ' ps-negativo' : '');
+    btnNo.className = 'ps-btn' + (val === 'no' ? ' ps-positivo' : '');
+    actualizarProgreso();
+  }
+
+  // ── SELECCIONAR RESPUESTA ─────────────────────────────────
+  function seleccionar(btn, val, bloque, id) {
+    const group = btn.closest('.opciones-radio');
+    group.querySelectorAll('.opcion-btn').forEach(b => {
+      b.className = 'opcion-btn';
+    });
+    btn.className = 'opcion-btn ' + (val === 'si' ? 'sel-si' : 'sel-no');
+
+    if (bloque === '2') estado.b2[id] = val;
+    else if (bloque === '3') estado.b3[id] = val;
+    else if (bloque === '4') estado.b4[id] = val;
+
+    actualizarBloqueEstado(bloque);
+    actualizarProgreso();
+  }
+
+  function actualizarBloqueEstado(bloque) {
+    const obj = bloque === '2' ? estado.b2 : bloque === '3' ? estado.b3 : estado.b4;
+    const vals = Object.values(obj);
+    const tieneSi = vals.includes('si');
+    const elem = document.getElementById('bloque-' + bloque);
+    const estadoEl = document.getElementById('estado-' + bloque);
+
+    if (tieneSi) {
+      elem.className = 'bloque positivo abierto';
+      estadoEl.textContent = '● Positivo';
+    } else if (vals.length > 0) {
+      estadoEl.textContent = 'Negativo';
+    } else {
+      estadoEl.textContent = 'Sin responder';
+    }
+  }
+
+  // ── TOGGLE BLOQUE ─────────────────────────────────────────
+  function toggleBloque(id) {
+    const el = document.getElementById(id);
+    const abierto = el.classList.contains('abierto');
+    el.classList.toggle('abierto', !abierto);
+    if (!el.classList.contains('positivo') && !abierto) {
+      el.classList.add('activo');
+    }
+  }
+
+  function toggleEnf(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('abierto');
+  }
+
+  // ── PROGRESO ──────────────────────────────────────────────
+  function actualizarProgreso() {
+    let respondidas = 0;
+    const total = 1 + 2 + 10 + 10; // PS + b2 + b3 + b4(max)
+    if (estado.ps !== null) respondidas += 1;
+    respondidas += Object.keys(estado.b2).length;
+    respondidas += Object.keys(estado.b3).length;
+    respondidas += Object.keys(estado.b4).length;
+    const pct = Math.min(100, Math.round(respondidas / 16 * 100));
+    document.getElementById('progresoFill').style.width = pct + '%';
+  }
+
+  // ── CALCULAR ──────────────────────────────────────────────
+  function calcularNECPAL() {
+    // Pregunta sorpresa
+    const psPositiva = estado.ps === 'no'; // "no me sorprendería" = PS+
+
+    // Contar parámetros (b2, b3, b4)
+    const parasB2 = Object.values(estado.b2).filter(v => v === 'si').length;
+    const parasB3 = Object.values(estado.b3).filter(v => v === 'si').length;
+    const parasB4 = Object.values(estado.b4).filter(v => v === 'si').length > 0 ? 1 : 0;
+    const totalParametros = parasB2 + parasB3 + parasB4;
+
+    // Resultado
+    const necpalPositivo = psPositiva && totalParametros >= 1;
+
+    // Estadio
+    let estadio = 0;
+    if (totalParametros >= 1 && totalParametros <= 2) estadio = 1;
+    else if (totalParametros >= 3 && totalParametros <= 4) estadio = 2;
+    else if (totalParametros >= 5) estadio = 3;
+
+    // Mediana supervivencia aproximada
+    const medianas = { 0: '—', 1: '~38 meses', 2: '~18 meses', 3: '~4–8 meses' };
+
+    // Renderizar
+    const resDiv = document.getElementById('resultado');
+    const header = document.getElementById('resultado-header');
+
+    resDiv.style.display = 'block';
+    resDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    document.getElementById('kpi-total').textContent = totalParametros;
+    document.getElementById('kpi-ps').textContent = estado.ps === null ? '—' : psPositiva ? '(+)' : '(-)';
+    document.getElementById('kpi-estadio').textContent = estadio === 0 ? '—' : 'E' + estadio;
+
+    // Barra estadio
+    ['seg1','seg2','seg3'].forEach(id => document.getElementById(id).className = 'estadio-seg');
+    if (estadio >= 1) document.getElementById('seg1').classList.add('activo-' + Math.min(estadio,3));
+    if (estadio >= 2) document.getElementById('seg2').classList.add('activo-' + Math.min(estadio,3));
+    if (estadio >= 3) document.getElementById('seg3').classList.add('activo-3');
+
+    if (estado.ps === null) {
+      header.className = 'resultado-header incompleto';
+      document.getElementById('resultado-etiqueta').textContent = 'EVALUACIÓN INCOMPLETA';
+      document.getElementById('resultado-titulo').textContent = 'Falta la Pregunta Sorpresa';
+      document.getElementById('resultado-subtitulo').textContent = 'Por favor responda la Pregunta Sorpresa para obtener el resultado.';
+      document.getElementById('resultado-desc').textContent = '';
+      document.getElementById('resultado-alerta-box').innerHTML = '';
+      return;
+    }
+
+    if (necpalPositivo) {
+      header.className = 'resultado-header positivo';
+      document.getElementById('resultado-etiqueta').textContent = 'RESULTADO NECPAL';
+      document.getElementById('resultado-titulo').textContent = 'NECPAL POSITIVO (+)';
+      document.getElementById('resultado-subtitulo').textContent =
+        `Pregunta Sorpresa (+) · ${totalParametros} parámetro${totalParametros>1?'s':''} adicional${totalParametros>1?'es':''} positivo${totalParametros>1?'s':''}`;
+      document.getElementById('resultado-desc').textContent =
+        `El paciente cumple criterios de identificación NECPAL positivo: presenta Pregunta Sorpresa positiva (el profesional no se sorprendería de su fallecimiento en los próximos 12 meses) y ${totalParametros} parámetro${totalParametros>1?'s':''} clínico${totalParametros>1?'s':''} adicional${totalParametros>1?'es':''}. ` +
+        `Mediana de supervivencia estimada para estadio ${estadio}: ${medianas[estadio]}.`;
+      document.getElementById('resultado-alerta-box').innerHTML = `
+        <div class="resultado-alerta alerta-verde">
+          <strong>✅ Recomendación:</strong> Iniciar enfoque de atención paliativa. Proponer codificación como Paciente con Cronicidad Avanzada (PCA). Valorar plan terapéutico multidimensional, comunicación con paciente y familia sobre pronóstico, y articulación con Programa de Cuidados Paliativos de la Red Asistencial Ñuble.
+        </div>`;
+    } else if (!psPositiva) {
+      header.className = 'resultado-header negativo';
+      document.getElementById('resultado-etiqueta').textContent = 'RESULTADO NECPAL';
+      document.getElementById('resultado-titulo').textContent = 'NECPAL NEGATIVO (−)';
+      document.getElementById('resultado-subtitulo').textContent = 'Pregunta Sorpresa negativa → El profesional se sorprendería de su fallecimiento';
+      document.getElementById('resultado-desc').textContent =
+        'La Pregunta Sorpresa es negativa: el profesional se sorprendería si el paciente falleciera en los próximos 12 meses. No se identifica necesidad de atención paliativa prioritaria en este momento.';
+      document.getElementById('resultado-alerta-box').innerHTML = `
+        <div class="resultado-alerta alerta-azul">
+          <strong>🔄 Recomendación:</strong> Archivar evaluación. Reevaluar en 2–3 meses o ante cambio clínico significativo.
+        </div>`;
+    } else {
+      // PS positiva pero sin parámetros adicionales
+      header.className = 'resultado-header incompleto';
+      document.getElementById('resultado-etiqueta').textContent = 'RESULTADO NECPAL';
+      document.getElementById('resultado-titulo').textContent = 'NECPAL NEGATIVO (−)';
+      document.getElementById('resultado-subtitulo').textContent = 'Pregunta Sorpresa (+), pero sin parámetros adicionales positivos';
+      document.getElementById('resultado-desc').textContent =
+        'La Pregunta Sorpresa es positiva, pero no se identificaron parámetros clínicos adicionales. Se requiere al menos un parámetro adicional (bloques 2, 3 o 4) para NECPAL positivo.';
+      document.getElementById('resultado-alerta-box').innerHTML = `
+        <div class="resultado-alerta alerta-azul">
+          <strong>🔄 Recomendación:</strong> Revisar los bloques 2, 3 y 4. Considerar reevaluación en 1–2 meses.
+        </div>`;
+    }
+  }
+
+  // ── REINICIAR ─────────────────────────────────────────────
+  function reiniciar() {
+    if (!confirm('¿Desea reiniciar la evaluación? Se perderán las respuestas actuales.')) return;
+    estado.ps = null; estado.b2 = {}; estado.b3 = {}; estado.b4 = {};
+    document.querySelectorAll('.opcion-btn').forEach(b => b.className = 'opcion-btn');
+    document.getElementById('ps-si').className = 'ps-btn';
+    document.getElementById('ps-no').className = 'ps-btn';
+    ['2','3','4'].forEach(b => {
+      const el = document.getElementById('bloque-' + b);
+      el.className = 'bloque';
+      document.getElementById('estado-' + b).textContent = 'Sin responder';
+    });
+    document.getElementById('resultado').style.display = 'none';
+    document.getElementById('progresoFill').style.width = '0%';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Abrir bloque 2 por defecto al cargar
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('bloque-2').classList.add('abierto');
+  });
+</script>
+</body>
+</html>
